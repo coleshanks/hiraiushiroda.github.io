@@ -1,0 +1,71 @@
+/* 猫ページ全体の幅と余白 */
+.cats-page {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 16px 72px;
+  box-sizing: border-box;
+}
+
+/* ページ見出しの下に余白を作る */
+.cats-page__header {
+  margin-bottom: 28px;
+}
+
+.cats-page__title {
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+/* 猫1種類分の写真と説明を横に並べる */
+.breed-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(47, 42, 70, 0.12);
+}
+
+/* 写真をカードの左側に合わせる */
+.breed-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  margin: 0;
+  object-fit: cover;
+}
+
+/* 説明文の内側の余白 */
+.breed-card__body {
+  padding: 32px;
+}
+
+.breed-card__label {
+  color: #84d5cd;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+
+.cats-page__back {
+  display: inline-block;
+  margin-top: 24px;
+}
+
+/* 画面が狭いときは写真の下に説明を並べる */
+@media (max-width: 700px) {
+  .breed-card {
+    grid-template-columns: 1fr;
+  }
+
+  .breed-card__image {
+    height: 250px;
+    min-height: 0;
+  }
+
+  .breed-card__body {
+    padding: 24px;
+  }
+}

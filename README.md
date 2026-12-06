@@ -12,7 +12,9 @@ This site is where I keep notes about myself, what I like, and things I learn.
   A blog for things I learn and want to remember
 - SNS/関連リンク　
   SNS and links
-
+- cat page
+  猫の写真　その猫の説明
+  
 ## Tech Stack
 - React
 - ESLint
