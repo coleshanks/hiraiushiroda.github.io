@@ -1,7 +1,9 @@
 import {useRef} from 'react'
 import './App.css'
+import { Link, Route, Routes } from 'react-router'
+import Catspage from './CatsPage.jsx'
 
-function App() {
+function AboutPage() {
 
   // 猫画像のHTML要素を記憶する
   const imageRef = useRef(null)
@@ -107,9 +109,29 @@ function App() {
         <li>🤔 I need help with {myProfile.helpWith}.</li>
         <li>🤍 Fun fact: {myProfile.funFact}</li>
        </ul>
+       <Link to="/cats">猫図鑑🐈‍⬛</Link>
       </div>
     </main>
   )
 }
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<AboutPage />} />
+      <Route path="/cats" element={<Catspage />} />
+    </Routes>
+  )
+}
+
+// CatsPage.jsxはファイル名、`/cats`はURLです。名前が似ていますが、別のものです。
+// `./CatsPage.jsx`の`./`は「このファイルと同じ`src`フォルダにある」という意味です。
+// Routes：複数の行き先登録をまとめる
+// Route：1つのURLと画面を結びつける
+// path：URLの道筋
+// element：そのURLで表示する画面
+// path="/"：Aboutページ
+// path="/cats"：猫ページ
+// element={<CatsPage />}：猫ページ部品を表示
 
 export default App
